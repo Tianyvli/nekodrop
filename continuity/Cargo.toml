@@ -1,0 +1,54 @@
+[package]
+name = "nekodrop-continuity"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-2.0-only"
+description = "Experimental Apple Continuity / Universal Clipboard protocol engine and diagnostic CLI for nekodrop"
+
+[[bin]]
+name = "nekodrop-continuity"
+path = "src/main.rs"
+
+[dependencies]
+aes = "0.8"
+aes-gcm = "0.10"
+aes-siv = "0.7"
+base64 = "0.22"
+cbc = { version = "0.1", features = ["alloc"] }
+chacha20poly1305 = "0.10"
+ed25519-dalek = "2"
+flate2 = "1"
+ghash = "0.5"
+hkdf = "0.12"
+hmac = "0.12"
+num-bigint = "0.4"
+p384 = { version = "0.13", features = ["ecdh", "pkcs8"] }
+pbkdf2 = "0.12"
+plist = "1"
+rand = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "native-tls", "gzip", "json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha1 = "0.10"
+sha2 = "0.10"
+socket2 = { version = "0.5", features = ["all"] }
+uuid = { version = "1", features = ["v4"] }
+x25519-dalek = { version = "2", features = ["static_secrets"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.61", features = [
+    "Devices_Bluetooth",
+    "Devices_Bluetooth_Advertisement",
+    "Foundation",
+    "Foundation_Collections",
+    "Storage_Streams",
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_NetworkManagement_Dns",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_NetworkManagement_Ndis",
+    "Win32_Networking_WinSock",
+    "Win32_Security_Cryptography",
+    "Win32_System_Console",
+    "Win32_System_Time",
+] }
